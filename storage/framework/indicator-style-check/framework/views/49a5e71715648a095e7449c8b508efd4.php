@@ -1,0 +1,3 @@
+<svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg><?php /**PATH D:\Nunut\bu lely\Oklikstat New\oklikstat-bpsblitarkab-main\storage\framework\indicator-style-check\framework\views/63b89c9f4331df7424c321f220e4b603.blade.php ENDPATH**/ ?>

@@ -1,0 +1,260 @@
+{
+    "kemiskinan": {
+        "title": "Kemiskinan",
+        "icon": "heart",
+        "month": "Maret",
+        "monthFrom": 2025,
+        "source": "Susenas",
+        "pages": "3–6",
+        "release": "13/10/3505/Th. XI, 22 Oktober 2026",
+        "caption": "Sebanyak 84,76 ribu penduduk hidup di bawah garis kemiskinan.",
+        "note": "Persentase hanya dicantumkan secara numerik untuk 2006, 2025, dan 2026. Seri jumlah penduduk memuat enam tahun pengamatan.",
+        "metrics": [
+            {
+                "name": "Persentase penduduk miskin",
+                "unit": "%",
+                "values": {
+                    "2006": 17.91,
+                    "2025": 7.57,
+                    "2026": 7.19
+                }
+            },
+            {
+                "name": "Jumlah penduduk miskin",
+                "unit": "ribu jiwa",
+                "values": {
+                    "2006": 190.4,
+                    "2010": 135.5,
+                    "2015": 114.12,
+                    "2020": 108.55,
+                    "2025": 89.04,
+                    "2026": 84.76
+                }
+            },
+            {
+                "name": "Garis Kemiskinan per kapita per bulan",
+                "unit": "Rp",
+                "values": {
+                    "2025": 417158,
+                    "2026": 456113
+                }
+            },
+            {
+                "name": "Indeks Kedalaman Kemiskinan (P1)",
+                "unit": "indeks",
+                "values": {
+                    "2025": 1.21,
+                    "2026": 1.17
+                }
+            },
+            {
+                "name": "Indeks Keparahan Kemiskinan (P2)",
+                "unit": "indeks",
+                "values": {
+                    "2025": 0.27,
+                    "2026": 0.26
+                }
+            }
+        ],
+        "stories": [
+            "Pada Maret 2026, sebanyak 7,19% penduduk Kabupaten Blitar hidup di bawah garis kemiskinan. Jumlahnya 84,76 ribu jiwa, turun dari 89,04 ribu jiwa setahun sebelumnya.",
+            "Sejak 2006, persentasenya turun dari 17,91% menjadi 7,19%, dengan kenaikan sementara pada 2020–2021. Dalam setahun terakhir, P1 turun dari 1,21 ke 1,17 dan P2 dari 0,27 ke 0,26.",
+            "BPS membandingkan rata-rata pengeluaran per orang dalam rumah tangga dengan garis kemiskinan. Pada Maret 2026, batasnya Rp456.113 per orang per bulan. Untuk keluarga beranggotakan empat orang, nilai setaranya Rp1.824.452 per bulan.",
+            "P1 menggambarkan seberapa jauh rata-rata pengeluaran penduduk miskin dari garis kemiskinan. P2 memberi bobot lebih besar pada penduduk yang pengeluarannya paling jauh di bawah garis itu. Keduanya membantu kita melihat kondisi yang luput dari persentase saja."
+        ]
+    },
+    "ketenagakerjaan": {
+        "title": "Ketenagakerjaan",
+        "icon": "briefcase",
+        "month": "Agustus",
+        "source": "Sakernas",
+        "pages": "9–15",
+        "release": "17/11/3505/Th. XI, 17 November 2026",
+        "caption": "Sebanyak 77,76% penduduk usia kerja masuk dalam angkatan kerja (TPAK).",
+        "metrics": [
+            {
+                "name": "Tingkat Pengangguran Terbuka (TPT)",
+                "unit": "%",
+                "values": {
+                    "2024": 4.77,
+                    "2025": 4.49,
+                    "2026": 4.16
+                }
+            },
+            {
+                "name": "Tingkat Partisipasi Angkatan Kerja (TPAK)",
+                "unit": "%",
+                "values": {
+                    "2024": 72.36,
+                    "2025": 75.82,
+                    "2026": 77.76
+                }
+            },
+            {
+                "name": "Angkatan kerja",
+                "unit": "ribu orang",
+                "values": {
+                    "2024": 730.7,
+                    "2025": 773.43,
+                    "2026": 801.05
+                }
+            },
+            {
+                "name": "Penduduk bekerja",
+                "unit": "ribu orang",
+                "values": {
+                    "2024": 695.85,
+                    "2025": 738.73,
+                    "2026": 767.75
+                }
+            },
+            {
+                "name": "Pengangguran",
+                "unit": "ribu orang",
+                "values": {
+                    "2024": 34.86,
+                    "2025": 34.7,
+                    "2026": 33.31
+                }
+            },
+            {
+                "name": "Bukan angkatan kerja",
+                "unit": "ribu orang",
+                "values": {
+                    "2024": 279.1,
+                    "2025": 246.63,
+                    "2026": 229.15
+                }
+            },
+            {
+                "name": "Penduduk usia kerja",
+                "unit": "ribu orang",
+                "values": {
+                    "2024": 1009.8,
+                    "2025": 1020.06,
+                    "2026": 1030.21
+                }
+            },
+            {
+                "name": "Pekerja di sektor jasa",
+                "unit": "%",
+                "values": {
+                    "2025": 41.54,
+                    "2026": 42.77
+                }
+            },
+            {
+                "name": "Pekerja di sektor pertanian",
+                "unit": "%",
+                "values": {
+                    "2025": 41.22,
+                    "2026": 37.4
+                }
+            },
+            {
+                "name": "Pekerja di sektor industri",
+                "unit": "%",
+                "values": {
+                    "2025": 17.24,
+                    "2026": 19.83
+                }
+            },
+            {
+                "name": "TPAK laki-laki",
+                "unit": "%",
+                "values": {
+                    "2024": 87.26,
+                    "2025": 86.12,
+                    "2026": 88.25
+                }
+            },
+            {
+                "name": "TPAK perempuan",
+                "unit": "%",
+                "values": {
+                    "2024": 57.41,
+                    "2025": 65.5,
+                    "2026": 67.26
+                }
+            }
+        ],
+        "stories": [
+            "Pada Agustus 2026, sekitar 4 dari setiap 100 orang dalam angkatan kerja menganggur. BPS mencatat angkatan kerja sebanyak 801,05 ribu orang, dengan 767,75 ribu orang bekerja dan 33,31 ribu orang menganggur.",
+            "TPT turun dari 4,77% pada Agustus 2024 menjadi 4,49% pada 2025 dan 4,16% pada 2026. Dalam setahun terakhir, TPAK naik 1,94 poin persentase menjadi 77,76%. Artinya, lebih banyak penduduk usia kerja yang aktif di pasar kerja.",
+            "Jasa menjadi lapangan pekerjaan terbesar dengan 42,77% pekerja, disusul pertanian 37,40% dan industri 19,83%. Turunnya TPT saja belum menjelaskan pendapatan atau keberlanjutan pekerjaan mereka.",
+            "Angkatan kerja mencakup orang yang bekerja dan pengangguran, termasuk yang sedang mencari kerja. Pelajar atau pengurus rumah tangga yang tidak bekerja dan tidak aktif di pasar kerja termasuk bukan angkatan kerja. Mereka tidak masuk penyebut TPT."
+        ]
+    },
+    "ipm": {
+        "title": "Indeks Pembangunan Manusia (IPM)",
+        "icon": "academic-cap",
+        "month": "",
+        "source": "BRS IPM",
+        "pages": "16–19",
+        "release": "15/11/3505/Th. XI, 5 November 2026",
+        "caption": "IPM Kabupaten Blitar berada dalam kategori tinggi sejak 2022.",
+        "metrics": [
+            {
+                "name": "Indeks Pembangunan Manusia",
+                "unit": "indeks",
+                "values": {
+                    "2022": 72.25,
+                    "2023": 72.84,
+                    "2024": 73.44,
+                    "2025": 74.43,
+                    "2026": 75.23
+                }
+            },
+            {
+                "name": "Umur Harapan Hidup (UHH)",
+                "unit": "tahun",
+                "values": {
+                    "2022": 74.86,
+                    "2023": 75.12,
+                    "2024": 75.32,
+                    "2025": 75.63,
+                    "2026": 75.84
+                }
+            },
+            {
+                "name": "Harapan Lama Sekolah (HLS)",
+                "unit": "tahun",
+                "values": {
+                    "2022": 12.64,
+                    "2023": 12.65,
+                    "2024": 12.67,
+                    "2025": 12.83,
+                    "2026": 12.88
+                }
+            },
+            {
+                "name": "Rata-rata Lama Sekolah (RLS)",
+                "unit": "tahun",
+                "values": {
+                    "2022": 7.82,
+                    "2023": 7.83,
+                    "2024": 7.87,
+                    "2025": 8.01,
+                    "2026": 8.12
+                }
+            },
+            {
+                "name": "Pengeluaran riil per kapita yang disesuaikan per tahun",
+                "unit": "Rp",
+                "values": {
+                    "2022": 11001000,
+                    "2023": 11499000,
+                    "2024": 12020000,
+                    "2025": 12633000,
+                    "2026": 13302000
+                }
+            }
+        ],
+        "stories": [
+            "IPM Kabupaten Blitar mencapai 75,23 pada 2026. Nilai ini termasuk kategori tinggi. IPM merangkum tiga dimensi kehidupan, yaitu kesehatan, pendidikan, dan standar hidup layak.",
+            "Sejak 2022, IPM naik dari 72,25 menjadi 75,23. Dibanding 2025, umur harapan hidup bertambah 0,21 tahun, harapan lama sekolah naik 0,05 tahun, dan rata-rata lama sekolah bertambah 0,11 tahun.",
+            "Umur harapan hidup mencapai 75,84 tahun. Di bidang pendidikan, harapan lama sekolah mencapai 12,88 tahun, sementara rata-rata lama sekolah mencapai 8,12 tahun. Pengeluaran riil yang disesuaikan naik Rp669.000 menjadi Rp13.302.000 per orang per tahun.",
+            "IPM adalah nilai indeks. Kenaikan dari 74,43 ke 75,23 berarti bertambah 0,80 poin indeks. Jika dibandingkan dengan nilai tahun sebelumnya, pertumbuhannya 1,08%."
+        ]
+    }
+}

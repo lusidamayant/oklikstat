@@ -1,0 +1,72 @@
+{
+    "katalog": {
+        "title": "Publikasi",
+        "body": "Berisi segala publikasi berdasarkan hasil kegiatan sensus, survei, dan/atau kegiatan statistik lainnya yang diselenggarakan oleh BPS.",
+        "url": "https://blitarkab.bps.go.id/id/publication"
+    },
+    "brs": {
+        "title": "Berita Resmi Statistik",
+        "body": "Media yang diterbitkan secara berkala, memuat ringkasan fenomena sosial/ekonomi berdasarkan hasil kegiatan statistik BPS",
+        "url": "https://blitarkab.bps.go.id/id/pressrelease"
+    },
+    "inflasi": {
+        "title": "Inflasi",
+        "body": "Suatu proses meningkatnya harga-harga secara umum dan terus-menerus. BPS menyediakan Data Inflasi yang diupdate Secara berkala.",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=536"
+    },
+    "pariwisata": {
+        "title": "Pariwisata",
+        "body": "Statistik mengenai aktivitas pengunjung (seperti kedatangan/keberangkatan, menginap semalam, pengeluaran, tujuan kunjungan, dll.)",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=561"
+    },
+    "pendidikan": {
+        "title": "Pendidikan",
+        "body": "Mencakup Partisipasi pendidikan, buta huruf, lembaga dan sistem pendidikan, SDM dan keuangan yang diinvestasikan dalam pendidikan dll.",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=521"
+    },
+    "tenaga-kerja": {
+        "title": "Tenaga Kerja",
+        "body": "Mencakup statistik tentang angkatan kerja, pasar tenaga kerja, lapangan kerja dan pengangguran, kondisi tenaga kerja dll.",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=520"
+    },
+    "transportasi": {
+        "title": "Transportasi",
+        "body": "Mencakup statistik semua moda transportasi (udara, kereta api, jalan raya, perairan darat, laut), termasuk topik seperti infrastruktur transportasi",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=560"
+    },
+    "konsumsi": {
+        "title": "Konsumsi dan Pendapatan",
+        "body": "Mencakup statistik pendapatan dan pengeluaran rumah tangga dari sudut pandang rumah tangga (semua jenis pendapatan dan pengeluaran)",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table?subject=523"
+    },
+    "bps": {
+        "title": "Website BPS",
+        "body": "Berisikan segala sesuatu informasi statistik yang berkualitas dan akurat dalam rangka mendukung Indonesia Maju.",
+        "url": "https://blitarkab.bps.go.id/id"
+    },
+    "desa": {
+        "title": "Desa Cantik",
+        "body": "Program yang mendorong kolaborasi data statistik yang berkualitas dan pembangunan desa menjadi lebih tepat sasaran",
+        "url": "https://pdd-entri.my.id/"
+    },
+    "pojok": {
+        "title": "Pojok Statistik",
+        "body": "Sebuah layanan kolaborasi antara BPS dengan perguruan tinggi sebagai media layanan dan promosi statistik di lingkungan universitas",
+        "url": "https://pojokstatistik.bps.go.id/"
+    },
+    "romantik": {
+        "title": "Romantik BPS",
+        "body": "Romantik merupakan Layanan bagi instansi pemerintah untuk mendapatkan rekomendasi penyelenggaraan kegiatan statistik sektoral dari BPS.",
+        "url": "https://romantik.web.bps.go.id/"
+    },
+    "halo": {
+        "title": "Halo PST",
+        "body": "Inovasi BPS yang merupakan sarana untuk Konsultasi Online & Pemanfaatan Artificial Intelligent Untuk Pelayanan Statistik.",
+        "url": "https://halopst.web.bps.go.id/?mfd=3500"
+    },
+    "sektoral": {
+        "title": "Statistik Sektoral",
+        "body": "Statistik Sektoral adalah statistik yang pemanfaatannya ditujukan untuk memenuhi kebutuhan yang merupakan tugas pokok instansi yang bersangkutan.",
+        "url": "https://blitarkab.bps.go.id/id/statistics-table"
+    }
+}

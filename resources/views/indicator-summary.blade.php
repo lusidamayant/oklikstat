@@ -8,9 +8,6 @@
     </div>
     <p class="stat-meta">Kabupaten Blitar <span class="stat-year">{{ $item['period'] }}</span></p>
 @endif
-@if ($item['latest']['year'] < 2026)
-    <p>Data 2026 belum tersedia</p>
-@endif
 <p class="stat-label">{{ $item['metrics'][0]['name'] }}</p>
 <strong class="stat-value">{{ $item['latest']['label'] }}</strong>
 @if ($item['latest']['delta'] !== null)

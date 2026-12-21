@@ -8,16 +8,32 @@ class StrategicIndicators
 {
     public const SLUGS = ['kemiskinan', 'ketenagakerjaan', 'ipm'];
 
+    public function raw(): array
+    {
+        $items = File::json(resource_path('js/indicators.json'), JSON_THROW_ON_ERROR);
+        foreach ($items as $slug => &$item) {
+            $item['document'] = 'indikator-'.$slug.'-2026.pdf';
+        }
+        unset($item);
+        if (\Illuminate\Support\Facades\Schema::hasTable('strategic_releases')) {
+            foreach (\Illuminate\Support\Facades\DB::table('strategic_releases')->whereNotNull('published')->get() as $row) {
+                $items[$row->slug] = json_decode($row->published, true, 512, JSON_THROW_ON_ERROR);
+            }
+        }
+
+        return $items;
+    }
+
     public function all(): array
     {
-        $data = File::json(resource_path('js/indicators.json'), JSON_THROW_ON_ERROR);
+        $data = $this->raw();
         foreach ($data as $slug => $item) {
             $metrics = array_map($this->series(...), $item['metrics']);
             $latest = last($metrics[0]['rows']);
             $data[$slug] = array_merge($item, [
                 'slug' => $slug, 'metrics' => $metrics, 'latest' => $latest,
                 'period' => trim($item['month'].' '.$latest['year']),
-                'positive' => $slug === 'ipm' ? $latest['delta'] > 0 : $latest['delta'] < 0,
+                'positive' => ($item['upGood'] ?? ($slug === 'ipm')) ? $latest['delta'] > 0 : $latest['delta'] < 0,
             ]);
         }
 
@@ -34,6 +50,7 @@ class StrategicIndicators
             default => $unit,
         };
         $rows = [];
+        ksort($metric['values'], SORT_NUMERIC);
         foreach ($metric['values'] as $year => $value) {
             $previous = $metric['values'][$year - 1] ?? null;
             $delta = $previous === null ? null : round($value - $previous, $digits);

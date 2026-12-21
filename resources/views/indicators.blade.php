@@ -1,4 +1,4 @@
-<div class="stat-page" @if ($section === 'beranda') id="indikator" @endif>
+<div class="stat-page" style="--stat-line:#1763ad;--stat-tone:#104c86;--stat-tint:#eaf3ff" @if ($section === 'beranda') id="indikator" @endif>
     <div class="wrap">
         @if ($section === 'beranda')
             <h2 class="stat-title">Indikator Strategis</h2>
@@ -12,7 +12,7 @@
                         <span class="stat-open">Lihat Insight <x-heroicon-o-arrow-right class="size-5" aria-hidden="true" /></span>
                     </a>
                 @empty
-                    <p role="status">Data 2026 belum tersedia</p>
+                    <p role="status">Data belum tersedia</p>
                 @endforelse
             </div>
         @else
@@ -36,7 +36,7 @@
                 <div class="stat-actions">
                     <a href="#grafik" data-show-chart><x-heroicon-o-presentation-chart-line />Lihat Grafik</a>
                     <a href="{{ route('indicators.download', $current['slug']) }}" download><x-heroicon-o-arrow-down-tray />Unduh Data</a>
-                    <a href="{{ asset('indikator-'.$current['slug'].'-2026.pdf') }}" target="_blank" rel="noopener"><x-heroicon-o-book-open />Baca Selengkapnya<span class="sr-only"> (PDF)</span></a>
+                    <a href="{{ str_starts_with($current['document'], 'strategic-pdfs/') ? route('indicators.pdf', $current['slug']) : asset($current['document']) }}" target="_blank" rel="noopener"><x-heroicon-o-book-open />Baca Selengkapnya<span class="sr-only"> (tab baru)</span></a>
                     <button type="button" data-share><x-heroicon-o-share />Bagikan</button>
                 </div>
                 <p class="stat-feedback" role="status" data-feedback></p>
@@ -54,7 +54,7 @@
                                 </tbody>
                             </table>
                         </noscript></div>
-                    <p class="stat-source">Sumber: BPS Kabupaten Blitar, {{ $current['source'] }} · Indikator Strategis 2026 Kabupaten Blitar, hlm. {{ $current['pages'] }}.</p>
+                    <p class="stat-source">Sumber: BPS Kabupaten Blitar, {{ $current['source'] }} · Indikator Strategis {{ $current['latest']['year'] }} Kabupaten Blitar, hlm. {{ $current['pages'] }}.</p>
                     <p class="stat-source">BRS No. {{ $current['release'] }}</p>
                     @isset($current['note'])<p class="stat-source">{{ $current['note'] }}</p>@endisset
                 </section>

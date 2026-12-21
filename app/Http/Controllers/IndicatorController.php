@@ -20,7 +20,7 @@ class IndicatorController extends Controller
         $catalog = Entry::catalog();
         $contact = $catalog->get('kontak', ['title' => 'BPS Kabupaten Blitar']);
         $data = $this->indicators->all();
-        $current = $data[$indicator];
+        $current = $data[$indicator] ?? abort(404);
         $canonical = route('indicators', $indicator);
         $title = $current['title'];
         $crumbs = [
@@ -40,9 +40,22 @@ class IndicatorController extends Controller
         ]);
     }
 
+    public function document(string $indicator)
+    {
+        $path = $this->indicators->raw()[$indicator]['document'] ?? '';
+        abort_unless(preg_match('~^strategic-pdfs/[a-zA-Z0-9]+\.pdf$~D', $path), 404);
+        $disk = \Illuminate\Support\Facades\Storage::disk('local');
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->response($path, $indicator.'.pdf', [
+            'Content-Type' => 'application/pdf', 'Cache-Control' => 'no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function download(string $indicator): StreamedResponse
     {
-        $item = $this->indicators->all()[$indicator];
+        $item = $this->indicators->all()[$indicator] ?? abort(404);
 
         return response()->streamDownload(function () use ($item): void {
             $file = fopen('php://output', 'w');
@@ -59,6 +72,6 @@ class IndicatorController extends Controller
                 }
             }
             fclose($file);
-        }, 'blitar-'.$indicator.'-2026.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'blitar-'.$indicator.'-'.$item['latest']['year'].'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 }

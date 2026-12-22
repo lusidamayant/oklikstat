@@ -28,8 +28,8 @@
                         <p class="stat-caption">{{ $current['caption'] }}</p>
                     </div>
                     <dl class="stat-metrics">
-                        @foreach (array_slice($current['metrics'], 1, 4) as $metric)
-                            <div><dt>{{ $metric['name'] }}</dt><dd>{{ last($metric['rows'])['label'] }}</dd></div>
+                        @foreach (array_slice($current['metrics'], 1) as $metric)
+                            <div style="overflow-wrap:anywhere"><dt>{{ $metric['name'] }}</dt><dd>{{ last($metric['rows'])['label'] }}</dd></div>
                         @endforeach
                     </dl>
                 </div>
@@ -44,15 +44,17 @@
                     <div data-chart="{{ $current['slug'] }}"><p role="status" class="stat-loading">Memuat grafik…</p>
                         <noscript>
                             <style>.stat-loading, [data-share] { display: none }</style>
+                            @foreach ($current['metrics'] as $seriesMetric)
                             <table>
-                                <caption>{{ $current['metrics'][0]['name'] }}</caption>
+                                <caption>{{ $seriesMetric['name'] }}</caption>
                                 <thead><tr><th>Tahun</th><th>Nilai indikator</th><th>Perubahan</th></tr></thead>
                                 <tbody>
-                                    @foreach ($current['metrics'][0]['rows'] as $row)
+                                    @foreach ($seriesMetric['rows'] as $row)
                                         <tr><th scope="row">{{ $row['year'] }}</th><td>{{ $row['label'] }}</td><td>{{ $row['change'] }}</td></tr>
                                     @endforeach
                                 </tbody>
                             </table>
+                            @endforeach
                         </noscript></div>
                     <p class="stat-source">Sumber: BPS Kabupaten Blitar, {{ $current['source'] }} · Indikator Strategis {{ $current['latest']['year'] }} Kabupaten Blitar, hlm. {{ $current['pages'] }}.</p>
                     <p class="stat-source">BRS No. {{ $current['release'] }}</p>

@@ -20,12 +20,22 @@
     .ok-ind .oi-preview p {line-height:1.7;white-space:pre-line}
     .ok-ind .oi-preview strong {white-space:normal}
     @media(max-width:700px){.ok-ind .oi-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ok-ind .oi-actions{position:static;justify-content:stretch}.ok-ind .oi-actions button{flex:1 1 120px}}
+    .ok-ind .oi-manager {display:grid;gap:12px;padding:18px;border:1px solid var(--line);background:var(--soft);border-radius:14px;margin:18px 0;grid-template-columns:minmax(0,1fr)}
+    .ok-ind .oi-variable,.ok-ind .oi-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .ok-ind .oi-variable {justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 14px}
+    .ok-ind .oi-variable strong {white-space:normal;overflow-wrap:anywhere;display:block;font-weight:600}
+    .ok-ind .oi-add {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+    @media(max-width:850px){.ok-ind .oi-add{grid-template-columns:minmax(0,1fr)}}
+    .ok-ind .oi-delete {margin:auto;width:min(92vw,460px);padding:24px;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:16px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+    .ok-ind .oi-delete::backdrop {background:rgba(0,0,0,.55)}
+    .ok-ind .oi-delete p {margin:12px 0 22px;line-height:1.6}
+    .ok-ind .oi-delete strong {white-space:normal}
     </style>
     <div class="ok-ind">
     @if ($mode === 'list')
         @php
             $items = app(\App\Support\StrategicIndicators::class)->all();
-            $records = \Illuminate\Support\Facades\DB::table('strategic_releases')->orderBy('slug')->get();
+            $records = \Illuminate\Support\Facades\DB::table('strategic_releases')->whereNull('deleted_at')->orderBy('slug')->get();
         @endphp
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
             <p>Kelola angka tahunan dan cerita di baliknya.</p>
@@ -41,7 +51,7 @@
                                 $entry = $items[$record->slug] ?? null;
                                 $pending = json_decode($record->draft ?? '{}', true);
                             @endphp
-                            <tr wire:key="row-{{ $record->slug }}" style="border-top:1px solid #8884">
+                            <tr wire:key="row-{{ $record->slug }}-{{ $record->revision }}" style="border-top:1px solid #8884">
                                 <td style="font-weight:600">{{ $entry['title'] ?? $pending['definition']['title'] ?? $record->slug }}</td>
                                 <td>{{ $entry['period'] ?? '—' }}</td>
                                 <td>{{ $entry['latest']['label'] ?? '—' }}</td>
@@ -49,7 +59,26 @@
                                     @if ($entry)<x-filament::badge color="success">Terbit</x-filament::badge>@endif
                                     @if ($pending)<x-filament::badge color="warning">Draf {{ $pending['year'] }}</x-filament::badge>@endif
                                 </div></td>
-                                <td><x-filament::button color="gray" wire:click="choose('{{ $record->slug }}')">Kelola</x-filament::button></td>
+                                <td>
+                                    <div class="oi-controls" style="justify-content:flex-end">
+                                        <x-filament::button type="button" color="gray" wire:click="choose('{{ $record->slug }}')">Kelola</x-filament::button>
+                                        @can('content.publish')
+                                            @if ($entry && $record->published !== null && str_starts_with($record->slug, 'stat-'))
+                                                <div x-data="{}">
+                                                    <x-filament::button type="button" color="danger" x-on:click="$refs.confirmDelete.showModal()">Hapus</x-filament::button>
+                                                    <dialog class="oi-delete" x-ref="confirmDelete" aria-labelledby="delete-title-{{ $record->slug }}">
+                                                        <h3 id="delete-title-{{ $record->slug }}" style="font-size:18px;font-weight:600">Hapus indikator?</h3>
+                                                        <p>Seluruh angka, variabel, riwayat, dan draf <strong>{{ $entry['title'] }}</strong> akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.</p>
+                                                        <div class="oi-controls" style="justify-content:flex-end">
+                                                            <x-filament::button type="button" autofocus color="gray" x-on:click="$refs.confirmDelete.close()">Batal</x-filament::button>
+                                                            <x-filament::button type="button" color="danger" x-on:click="$refs.confirmDelete.close()" wire:click="deleteIndicator('{{ $record->slug }}', {{ $record->revision }})" wire:loading.attr="disabled">Hapus Permanen</x-filament::button>
+                                                        </div>
+                                                    </dialog>
+                                                </div>
+                                            @endif
+                                        @endcan
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -70,6 +99,7 @@
                     <option value="up">Naik</option><option value="down">Turun</option>
                 </x-filament::input.select></x-filament::input.wrapper>
             </label>
+            @include('filament.pages.variabel-indikator')
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
                 <x-filament::button color="gray" wire:click="listing">Batal</x-filament::button>
                 <x-filament::button wire:click="begin">Buat draf dan isi data</x-filament::button>
@@ -83,9 +113,9 @@
         <div><x-filament::button color="gray" wire:click="listing" wire:confirm="Kembali ke daftar? Perubahan yang belum disimpan akan hilang.">← Daftar indikator</x-filament::button></div>
     <div data-unit="{{ $item['metrics'][0]['unit'] }}" x-data="{
             tab: 0,
-            mainValue() {
-                const unit = this.$root.dataset.unit
-                const raw = String(this.$wire.form.v0 ?? '').replace(',', '.')
+            mainValue() { return this.metricValue(this.$wire.form.v0, this.$root.dataset.unit) },
+            metricValue(value, unit) {
+                const raw = String(value ?? '').replace(',', '.')
                 if (!raw || !Number.isFinite(Number(raw))) return '—'
                 const digits = unit === 'Rp' ? 0 : 2
                 const n = Number(raw).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits})
@@ -141,6 +171,7 @@
         <div x-show="tab===0">
         <x-filament::section>
             <x-slot name="heading">Angka dan satuan</x-slot>
+            @include('filament.pages.variabel-indikator')
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
                 @foreach ($item['metrics'] as $i => $metric)
                     @php
@@ -148,7 +179,7 @@
                         $money = $unit === 'Rp';
                         $prior = $metric['values'][$year-1] ?? null;
                     @endphp
-                    <label class="oi-field">
+                    <label class="oi-field" wire:key="number-{{ $i }}-{{ md5($metric['name'].'|'.$unit) }}">
                         <span>{{ $metric['name'] }}</span>
                         <x-filament::input.wrapper :prefix="$money ? 'Rp' : null" :suffix="$money ? null : $unit">
                             <x-filament::input type="text" :inputmode="$money ? 'numeric' : 'decimal'"
@@ -211,6 +242,13 @@
                 <p>{{ $item['metrics'][0]['name'] }}</p>
                 <b style="font-size:30px" x-text="mainValue()"></b>
                 <p style="margin:12px 0" x-text="$wire.form.caption"></p>
+                @foreach ($item['metrics'] as $i => $metric)
+                    @continue($i === 0)
+                    <div style="border-top:1px solid #d9dfe7;padding:10px 0" wire:key="preview-{{ $i }}-{{ md5($metric['name']) }}">
+                        <span>{{ $metric['name'] }}</span>
+                        <strong style="display:block" data-unit="{{ $metric['unit'] }}" x-text="metricValue($wire.form.v{{ $i }}, $el.dataset.unit)"></strong>
+                    </div>
+                @endforeach
                 <small>Sumber: BPS Kabupaten Blitar, <span x-text="$wire.form.source"></span></small>
             </article>
         </div>

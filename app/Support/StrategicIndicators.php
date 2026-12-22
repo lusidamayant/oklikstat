@@ -17,6 +17,9 @@ class StrategicIndicators
         unset($item);
         if (\Illuminate\Support\Facades\Schema::hasTable('strategic_releases')) {
             foreach (\Illuminate\Support\Facades\DB::table('strategic_releases')->whereNotNull('published')->get() as $row) {
+                if (isset($row->deleted_at)) {
+                    continue;
+                }
                 $items[$row->slug] = json_decode($row->published, true, 512, JSON_THROW_ON_ERROR);
             }
         }
